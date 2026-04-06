@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>词汇提取流程图 - 夜间详细版</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Serif SC', serif;
+            background-color: #0f172a; /* slate-900 */
+            color: #e2e8f0; 
+        }
+        
+        /* 玻璃化主面板 */
+        .glass-panel {
+            background: rgba(30, 41, 59, 0.4); 
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        }
+        
+        /* 玻璃化步骤卡片 */
+        .step-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .step-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 20px 40px -5px rgba(0, 0, 0, 0.4), inset 0 0 0 1px rgba(255, 255, 255, 0.15);
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        /* 玻璃化箭头 */
+        .arrow-down {
+            width: 0; 
+            height: 0; 
+            border-left: 10px solid transparent;
+            border-right: 10px solid transparent;
+            border-top: 15px solid rgba(255, 255, 255, 0.2);
+            margin: 0.5rem auto;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5));
+        }
+
+        /* 背景动态光晕 (Blobs) */
+        .blob {
+            position: fixed;
+            filter: blur(90px);
+            z-index: -1;
+            opacity: 0.5;
+            animation: float 12s infinite ease-in-out alternate;
+            border-radius: 50%;
+        }
+        @keyframes float {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(30px, -40px) scale(1.1); }
+        }
+
+        /* 自定义滚动条适配夜间模式 */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: rgba(0,0,0,0.2); }
+        ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.25); }
+    </style>
+</head>
+<body class="flex flex-col items-center justify-center min-h-screen py-10 px-4 selection:bg-indigo-500 selection:text-white relative overflow-x-hidden text-slate-200">
+    
+    <!-- 背景光效节点 -->
+    <div class="blob bg-indigo-700 w-96 h-96 top-0 left-10"></div>
+    <div class="blob bg-purple-900 w-80 h-80 bottom-10 right-20" style="animation-delay: -5s; animation-duration: 15s;"></div>
+    <div class="blob bg-emerald-900 w-72 h-72 top-1/3 left-1/2 transform -translate-x-1/2 -translate-y-1/2" style="animation-delay: -2s; opacity: 0.25;"></div>
+
+    <div class="max-w-3xl w-full glass-panel rounded-2xl overflow-hidden relative z-10">
+        
+        <!-- Header -->
+        <div class="bg-white/5 px-8 py-7 text-center border-b border-white/10 relative overflow-hidden">
+            <div class="absolute inset-0 bg-gradient-to-r from-indigo-500/10 to-purple-500/10 mix-blend-overlay"></div>
+            <h1 class="text-3xl font-bold text-white tracking-wide drop-shadow-lg relative z-10">词汇提取处理流程</h1>
+            <p class="text-indigo-200/80 text-sm mt-2 font-medium tracking-wider relative z-10">说话者单词生成的心理语言学机制 (基于 Levelt 等人的理论模型)</p>
+        </div>
+
+        <!-- Flowchart Container -->
+        <div class="p-8 space-y-6 flex flex-col items-center">
+
+            <!-- Step 1: 概念化 -->
+            <div class="step-card w-full max-w-xl border-l-4 border-pink-500/80 rounded-r-xl p-6 relative group">
+                <div class="absolute top-0 right-0 mt-3 mr-3 text-white/10 group-hover:text-pink-400/50 transition-colors duration-500">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-14 w-14" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+                    </svg>
+                </div>
+                <h3 class="text-xl font-bold text-pink-300 mb-2 flex items-center drop-shadow-sm">
+                    <span class="bg-pink-500/20 text-pink-200 text-sm px-2 py-1 rounded mr-3 border border-pink-400/30 font-sans shadow-inner">阶段 1</span> 
+                    概念化 (Conceptualization)
+                </h3>
+                <p class="text-slate-300 text-sm mb-4 leading-relaxed">生成<strong class="text-white font-medium drop-shadow-sm">前语言信息 (Pre-verbal message)</strong>。这是将非语言的思想转化为可以被语言编码的意图的过程。</p>
+                
+                <div class="bg-black/20 p-4 rounded-lg border border-white/5 text-sm text-slate-300 space-y-3 shadow-inner">
+                    <div class="flex items-start">
+                        <span class="text-pink-400/80 mr-2 drop-shadow-md">▸</span>
+                        <div>
+                            <strong class="text-slate-100 font-medium">宏观计划与微观计划：</strong> 宏观计划决定“说什么”（交流目标），微观计划决定“怎么说”（信息的焦点和视角）。
+                        </div>
+                    </div>
+                    <div class="flex items-start">
+                        <span class="text-pink-400/80 mr-2 drop-shadow-md">▸</span>
+                        <div>
+                            <strong class="text-slate-100 font-medium">语境与语用考量：</strong> 考虑“给定-新”信息结构。例如指代同一个小孩，是出于礼貌用 "Her Majesty’s grandson"、强调身份用 "The baby"，还是因为刚提过而用代词 "he"。
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Arrow -->
+            <div class="arrow-down"></div>
+
+            <!-- Step 2: 句法词汇选择 -->
+            <div class="step-card w-full max-w-xl border-l-4 border-blue-500/80 rounded-r-xl p-6 relative group">
+                <div class="absolute top-0 right-0 mt-3 mr-3 text-white/10 group-hover:text-blue-400/50 transition-colors duration-500">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-14 w-14" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+                    </svg>
+                </div>
+                <h3 class="text-xl font-bold text-blue-300 mb-2 flex items-center drop-shadow-sm">
+                    <span class="bg-blue-500/20 text-blue-200 text-sm px-2 py-1 rounded mr-3 border border-blue-400/30 font-sans shadow-inner">阶段 2</span> 
+                    句法词汇选择 (Lemma Selection)
+                </h3>
+                <p class="text-slate-300 text-sm mb-4 leading-relaxed">从心理词典中提取包含语义和句法属性的抽象单位——<strong class="text-white font-medium drop-shadow-sm">句法词汇单位 (Lemma)</strong>，而不涉及发音。</p>
+                
+                <div class="space-y-3">
+                    <div class="bg-black/20 p-3.5 rounded-lg border border-white/5 text-sm flex items-start shadow-inner">
+                        <span class="bg-blue-500/20 text-blue-200 text-xs font-semibold mr-3 px-2 py-1 rounded mt-0.5 whitespace-nowrap border border-blue-400/30 font-sans shadow-inner">句法信息</span>
+                        <span class="text-slate-300 leading-relaxed">提取词性(名词/动词)、附加语法特征(如性别、数)以及<strong class="text-white font-medium">论元结构</strong> (如动词 "eat" 是及物的，需配宾语)。</span>
+                    </div>
+                    <div class="bg-black/20 p-3.5 rounded-lg border border-white/5 text-sm flex items-start shadow-inner">
+                        <span class="bg-indigo-500/20 text-indigo-200 text-xs font-semibold mr-3 px-2 py-1 rounded mt-0.5 whitespace-nowrap border border-indigo-400/30 font-sans shadow-inner">扩散激活</span>
+                        <span class="text-slate-300 leading-relaxed">目标概念会激活其<strong class="text-white font-medium">语义邻居</strong>（如共同上位概念的词）。激活水平最高的 Lemma 在竞争中胜出，并通过检验机制。</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Arrow -->
+            <div class="arrow-down"></div>
+
+            <!-- Step 3: 形态-音位编码 -->
+            <div class="step-card w-full max-w-xl border-l-4 border-emerald-500/80 rounded-r-xl p-6 relative group">
+                <div class="absolute top-0 right-0 mt-3 mr-3 text-white/10 group-hover:text-emerald-400/50 transition-colors duration-500">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-14 w-14" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z" />
+                    </svg>
+                </div>
+                <h3 class="text-xl font-bold text-emerald-300 mb-2 flex items-center drop-shadow-sm">
+                    <span class="bg-emerald-500/20 text-emerald-200 text-sm px-2 py-1 rounded mr-3 border border-emerald-400/30 font-sans shadow-inner">阶段 3</span> 
+                    形态-音位编码 (Morpho-phonological)
+                </h3>
+                <p class="text-slate-300 text-sm mb-4 leading-relaxed">将抽象的 Lemma 转换为具体的发音形式（Lexeme/词位），检索构成单词的语素和音位。</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-3">
+                    <div class="bg-black/20 p-3 rounded-lg border border-white/5 text-sm shadow-inner transition-colors hover:bg-black/30">
+                        <div class="text-emerald-300/90 font-semibold mb-1 drop-shadow-sm font-sans tracking-wide">形态编码 (Morphological)</div>
+                        <div class="text-slate-400 text-xs leading-relaxed">依序检索词干与词缀。例：walked 需提取 <span class="font-sans px-1 bg-white/5 rounded">walk</span> + <span class="font-sans px-1 bg-white/5 rounded">ed</span> 两个语素。</div>
+                    </div>
+                    <div class="bg-black/20 p-3 rounded-lg border border-white/5 text-sm shadow-inner transition-colors hover:bg-black/30">
+                        <div class="text-emerald-300/90 font-semibold mb-1 drop-shadow-sm font-sans tracking-wide">音位编码 (Phonological)</div>
+                        <div class="text-slate-400 text-xs leading-relaxed">提取音段（元音/辅音）并根据语言规则建立音节结构 (Syllabification)。</div>
+                    </div>
+                </div>
+                
+                <div class="bg-amber-500/10 border border-amber-500/20 p-3 rounded-lg flex items-start shadow-inner">
+                    <span class="text-amber-400 mr-2 text-lg leading-none drop-shadow-md">💡</span>
+                    <div class="text-xs text-slate-300 leading-relaxed">
+                        <strong class="text-amber-300 drop-shadow-sm font-medium">滞留交换错误 (Stranding Exchange):</strong> 
+                        口误如 "getting your <span class="text-red-300/90 underline decoration-red-500/50 underline-offset-2">model</span> re<span class="text-red-300/90 underline decoration-red-500/50 underline-offset-2">nose</span>d" (应为 nose remodeled)。这证明了词汇（词干）在槽位间发生了交换，但语法框架（词缀 re- 和 -ed）已提前固定并<strong class="text-white font-medium">滞留</strong>在原处。
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Result & Self-Monitoring -->
+             <div class="arrow-down"></div>
+             
+             <div class="w-full max-w-md flex flex-col space-y-3 relative">
+                <!-- Articulation block -->
+                <div class="bg-white/10 backdrop-blur-xl border border-white/20 px-6 py-4 rounded-xl shadow-[0_8px_32px_0_rgba(0,0,0,0.3)] text-center relative z-10 transition-transform hover:scale-105 duration-300">
+                    <div class="text-lg font-bold text-white tracking-widest mb-1 drop-shadow-md">语音执行 (Articulation)</div>
+                    <div class="text-xs text-slate-300 tracking-wide">将音位指令转化为发音器官的肌肉运动，输出声波。</div>
+                </div>
+                
+                <!-- Feedback loop -->
+                <div class="absolute -left-12 -top-16 h-[120%] w-10 border-l-2 border-b-2 border-dashed border-white/20 rounded-bl-xl flex items-end drop-shadow-md">
+                    <div class="absolute -left-3 bottom-0 text-[10px] text-white/50 -rotate-90 origin-bottom-left tracking-widest whitespace-nowrap mb-8 ml-1 font-sans">
+                        自我监控机制 (Self-Monitoring)
+                    </div>
+                    <div class="w-2 h-2 rounded-full bg-white/40 absolute -left-[5px] top-0 shadow-[0_0_8px_rgba(255,255,255,0.4)]"></div>
+                </div>
+             </div>
+
+        </div>
+        
+        <!-- Footer -->
+        <div class="bg-black/20 backdrop-blur-md px-8 py-5 border-t border-white/10 flex justify-center items-center text-xs text-white/40">
+            <div class="font-sans tracking-widest">基于心理语言学前沿理论整理</div>
+        </div>
+    </div>
+
+</body>
+</html>
